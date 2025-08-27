@@ -1,0 +1,516 @@
+/* --- Google Fonts & Basic Reset --- */
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Indie+Flower&display=swap');
+
+/* --- Coraline Tunnel Color Palette (Refined) --- */
+:root {
+    --primary-bg: #0A021A; /* Very Dark Violet-Blue (almost black) */
+    --secondary-bg: #1F083F; /* Deep Violet for main content boxes */
+    --accent-color-1: #6A0DAD; /* Classic Dark Violet/Purple */
+    --accent-color-2: #191970; /* Midnight Blue */
+    --highlight-pink: #FF69B4; /* Deep Pink for subtle highlights */
+    --text-color-dark: #E0E0E0; /* Soft white for readability on dark backgrounds */
+    --text-color-light: #FFFFFF;
+    --box-shadow-light: rgba(106, 13, 173, 0.2); /* Violet Glow */
+    --box-shadow-medium: rgba(106, 13, 173, 0.4); /* Stronger Violet Glow */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Comfortaa', cursive;
+    color: var(--text-color-dark);
+    background-color: var(--primary-bg);
+    line-height: 1.6;
+    padding: 30px;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.2), rgba(0, 0, 0, 0) 70%);
+    transition: background-position 0.5s ease-out;
+}
+
+/* --- Coraline Tunnel Background Animation --- */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--primary-bg), var(--secondary-bg), var(--accent-color-1), var(--accent-color-2));
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+    z-index: -1;
+    opacity: 0.95;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Decorative Elements (Stars & Buttons) --- */
+.decorative-star {
+    position: absolute;
+    font-size: 2.5em;
+    animation: twinkle 4s infinite ease-in-out alternate;
+    z-index: 5;
+    color: var(--highlight-pink);
+    text-shadow: 0 0 10px var(--highlight-pink);
+}
+
+.star-1 { top: 10%; left: 5%; animation-delay: 0s; }
+.star-2 { top: 80%; right: 10%; font-size: 3em; animation-delay: 1.5s; }
+
+.decorative-button {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-color-1);
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.5), 0 0 15px var(--accent-color-1);
+    animation: float 7s infinite ease-in-out alternate;
+    z-index: 5;
+}
+
+.button-1 { top: 20%; right: 7%; animation-delay: 0.8s; }
+.button-2 { top: 60%; left: 8%; background-color: var(--highlight-pink); box-shadow: inset 0 0 8px rgba(0,0,0,0.5), 0 0 15px var(--highlight-pink); animation-delay: 2.2s; }
+
+@keyframes twinkle {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* --- Main Container --- */
+.main-container {
+    width: 95%;
+    max-width: 900px;
+    margin: auto;
+    background-color: rgba(31, 8, 63, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 0 25px var(--box-shadow-medium);
+    padding: 25px;
+    position: relative;
+    z-index: 10;
+    transform: rotateZ(-1deg);
+    animation: slightRotate 10s ease-in-out infinite alternate;
+}
+
+@keyframes slightRotate {
+    0% { transform: rotateZ(-1deg); }
+    100% { transform: rotateZ(1deg); }
+}
+
+/* --- Coraline Organic Shapes for Sections --- */
+.coraline-shape-1, .coraline-shape-2, .coraline-shape-3, .coraline-shape-4, .coraline-card-shape {
+    background-color: var(--secondary-bg);
+    border-radius: 15px;
+    box-shadow: 0 0 15px var(--box-shadow-light);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    overflow: hidden;
+}
+
+.profile-card.coraline-shape-1 {
+    clip-path: polygon(0% 15%, 15% 0%, 100% 0%, 100% 85%, 85% 100%, 0% 100%);
+    border-radius: 0;
+    margin-left: -15px;
+    margin-right: 15px;
+}
+
+.section.coraline-shape-2 {
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    border-radius: 0;
+    margin-left: 10px;
+}
+
+.section.coraline-shape-3 {
+    clip-path: polygon(0% 0%, 100% 5%, 95% 100%, 5% 95%);
+    border-radius: 0;
+    margin-left: -10px;
+    margin-right: 10px;
+}
+
+.section.coraline-shape-4 {
+    clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+    border-radius: 0;
+    margin-left: 5px;
+    margin-right: -5px;
+}
+
+.coraline-card-shape {
+    clip-path: polygon(5% 0%, 95% 0%, 100% 10%, 100% 90%, 95% 100%, 5% 100%, 0% 90%, 0% 10%);
+    border-radius: 0;
+    background-color: var(--secondary-bg);
+}
+
+
+/* --- Header --- */
+.whimsical-header {
+    background: linear-gradient(135deg, var(--accent-color-1), var(--accent-color-2));
+    padding: 20px 30px;
+    margin: -25px -25px 30px -25px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    text-align: center;
+    box-shadow: inset 0 -5px 15px rgba(0,0,0,0.4);
+    color: var(--text-color-light);
+    position: relative;
+    overflow: hidden;
+}
+
+.whimsical-header h1 {
+    font-family: 'Indie Flower', cursive;
+    font-size: 3.2em;
+    margin-bottom: 5px;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.7);
+}
+
+.whimsical-header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+    color: var(--text-color-dark);
+}
+
+/* --- Teks Rainbow dengan Animasi & Glow Neon --- */
+.rainbow-text {
+    background: linear-gradient(to right, #b072e9, #00FFFF, #f182bd);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    text-shadow: 
+        0 0 15px #FF1493,
+        0 0 25px #FF1493,
+        0 0 15px #00FFFF,
+        0 0 25px #00FFFF,
+        0 0 15px #b88fde,
+        0 0 25px #ccacea;
+    background-size: 200% auto;
+    animation: rainbowShift 5s linear infinite; 
+}
+
+@keyframes rainbowShift {
+    to {
+        background-position: 200% center;
+    }
+}
+
+/* --- Floating Elements Animation --- */
+.floating-element {
+    animation: float 5s ease-in-out infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* --- Profile Card --- */
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px;
+    text-align: center;
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-card img {
+    border-radius: 50%;
+    border: 5px solid var(--highlight-pink);
+    box-shadow: 0 0 15px 8px rgba(255, 105, 180, 0.6);
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+}
+
+.profile-card img:hover {
+    transform: scale(1.05) rotate(5deg);
+}
+
+.profile-details {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.profile-details p {
+    margin-bottom: 8px;
+}
+
+.highlight-text {
+    color: var(--highlight-pink);
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+}
+
+/* --- General Section Styling --- */
+.section {
+}
+
+.section h2 {
+    background: linear-gradient(to right, var(--accent-color-2), var(--accent-color-1));
+    color: var(--text-color-light);
+    font-family: 'Indie Flower', cursive;
+    font-size: 2.2em;
+    padding: 15px 25px;
+    border-radius: 0;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: inset 0 -3px 8px rgba(0,0,0,0.3);
+}
+
+.section .content {
+    padding: 0 25px 25px 25px;
+}
+
+.section p {
+    margin-bottom: 1em;
+}
+
+/* --- Skill Tags --- */
+.skill-tag {
+    display: inline-block;
+    background-color: var(--highlight-pink);
+    color: var(--primary-bg);
+    padding: 5px 12px;
+    border-radius: 15px;
+    margin: 5px;
+    font-size: 0.9em;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-tag:hover {
+    background-color: #e0529d;
+    transform: translateY(-3px);
+}
+
+/* --- Project Grid --- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project-item {
+    display: block;
+    color: var(--text-color-dark);
+    padding: 20px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.project-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 30px var(--box-shadow-medium);
+}
+
+.project-item h3 {
+    font-family: 'Indie Flower', cursive;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: var(--text-color-dark);
+}
+
+.project-item p {
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+/* --- Magical Button Style (for Project & Contact) --- */
+.magical-button,
+.magical-button-text {
+    display: inline-block;
+    background-color: var(--highlight-pink);
+    color: var(--text-color-light);
+    padding: 8px 18px;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Comfortaa', cursive;
+    font-weight: bold;
+    font-size: 0.9em;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+    transition: all 0.2s ease;
+}
+
+.magical-button:hover,
+.magical-button-text:hover {
+    background-color: #e0529d;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.8);
+    transform: translateY(-2px);
+}
+
+.magical-button:active,
+.magical-button-text:active {
+    transform: translateY(1px);
+    box-shadow: 0 0 5px rgba(255, 105, 180, 0.3);
+}
+
+/* Contact text needs special styling to align with button text */
+.magical-button-text {
+    margin-top: 10px;
+}
+
+/* --- Contact Grid --- */
+.contact-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.contact-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-color-dark);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    min-width: 120px;
+}
+
+.contact-link:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 30px var(--box-shadow-medium);
+}
+
+.contact-link i {
+    margin-bottom: 10px;
+    color: var(--highlight-pink);
+}
+
+/* --- Footer --- */
+.whimsical-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9em;
+}
+
+/* --- Responsive Adjustments --- */
+@media (min-width: 768px) {
+    .profile-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: flex-start;
+    }
+    .profile-card img {
+        margin-right: 30px;
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 15px;
+    }
+    .main-container {
+        padding: 15px;
+    }
+    .whimsical-header h1 {
+        font-size: 2.5em;
+    }
+    .whimsical-header p {
+        font-size: 1em;
+    }
+    .section h2 {
+        font-size: 1.8em;
+        padding: 10px 15px;
+    }
+    .section .content {
+        padding: 0 15px 15px 15px;
+    }
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* --- Efek Interaktif CSS-Only --- */
+.clickable-card:active {
+    animation: pop-effect 0.4s ease-in-out;
+}
+
+@keyframes pop-effect {
+    0% { transform: scale(1); box-shadow: 0 0 15px var(--box-shadow-medium); }
+    50% { transform: scale(1.03); box-shadow: 0 0 30px var(--box-shadow-medium); }
+    100% { transform: scale(1); box-shadow: 0 0 15px var(--box-shadow-medium); }
+}
+
+.project-item:hover,
+.contact-link:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 0 30px var(--box-shadow-medium);
+}
+
+/* Efek Cahaya Halus dan Menyebar pada Hover */
+.main-container,
+.whimsical-header,
+.profile-card,
+.section,
+.project-item,
+.contact-link {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.main-container::before,
+.whimsical-header::before,
+.profile-card::before,
+.section::before,
+.project-item::before,
+.contact-link::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(106, 13, 173, 0.4) 0%, rgba(25, 25, 112, 0.2) 50%, transparent 80%);
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+    transition: transform 1s ease-out, opacity 1s ease-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.main-container:hover::before,
+.whimsical-header:hover::before,
+.profile-card:hover::before,
+.section:hover::before,
+.project-item:hover::before,
+.contact-link:hover::before {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+}
+
+body {
+    transition: background-position 0.5s ease-out;
+}
+
+body:hover {
+    background-image: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 105, 180, 0.1), rgba(0, 0, 0, 0) 70%);
+}
